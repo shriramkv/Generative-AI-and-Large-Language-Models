@@ -21,7 +21,18 @@ This is created jointly by Shriram K Vasudevan, Subashri Vasudevan and Arun GK.
 | chapter-02 | sec_2_7_tiny_cnn.py | 2.7, Table 2.10 | numpy, torch, scikit-learn |
 | chapter-02 | sec_2_8_solved_examples.py | 2.8 | numpy |
 | chapter-02 | lab-2-1-tiny-network.ipynb (and .py) | Lab 2.1 (Section 2.9) | numpy |
+| chapter-03 | download_data.py | 3.2 to 3.9 | internet (5.5 MB, run this first) |
+| chapter-03 | sec_3_1_preprocessing.py | 3.1, Table 3.1 | none |
+| chapter-03 | sec_3_2_ngram_models.py | 3.2, Tables 3.2 and 3.3, Figure 3.2 | none |
+| chapter-03 | sec_3_3_tfidf.py | 3.3, Table 3.4 | numpy, scikit-learn |
 | chapter-03 | sec_3_4_embeddings.py | 3.4 | numpy |
+| chapter-03 | sec_3_5_word2vec_step.py | 3.5 | numpy |
+| chapter-03 | sec_3_6_recurrent_networks.py | 3.6, Table 3.6, Figure 3.7 | torch (about 3 min on a 2-core CPU) |
+| chapter-03 | sec_3_7_char_lstm.py | 3.7 | torch (about 6 min on a 2-core CPU) |
+| chapter-03 | sec_3_8_seq2seq_attention.py | 3.8, Figure 3.8 | torch (about 2 min on a 2-core CPU) |
+| chapter-03 | lab_3_1_part_a_explore.py | 3.9, Lab 3.1 Part A, Table 3.8 | wordllama |
+| chapter-03 | lab_3_1_part_b_train.py | 3.9, Lab 3.1 Part B, Table 3.9 | torch, scikit-learn (under 2 min on a CPU) |
+| chapter-03 | lab_3_1_part_c_visualise.py | 3.9, Lab 3.1 Part C, Figure 3.9 | wordllama, scikit-learn; matplotlib for the map; run Part B first |
 | chapter-05 | sec_5_2_self_attention.py | 5.2 | numpy |
 | chapter-05 | sec_5_4_positional_encoding.py | 5.4 | numpy |
 | chapter-05 | sec_5_5_causal_mask.py | 5.5 | numpy |
