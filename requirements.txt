@@ -1,0 +1,26 @@
+numpy>=1.24
+torch>=2.1
+matplotlib>=3.7
+scikit-learn>=1.3   # Chapter 2
+transformers>=4.40   # Chapters 1 and 11
+tiktoken>=0.7        # Chapter 6 lab, Part B
+pydantic>=2.6        # Chapters 7 and 13
+pyyaml>=6.0          # Chapters 7 and 14
+jinja2>=3.1          # Chapter 7
+rank_bm25>=0.2.2     # Chapters 9, 11, 13 and 18
+wordllama>=0.4       # Chapters 9, 11, 13, 16 and 18 (small embedding model, weights included)
+tokenizers<1.0       # wordllama 0.4 does not work with tokenizers 1.0
+openai>=1.40         # Chapters 9 to 13 (also works with Ollama and vLLM)
+pillow>=10.0         # Chapter 13 samples
+fastapi>=0.110       # Chapter 14 lab service
+uvicorn>=0.29        # Chapter 14 lab, to run the service
+httpx>=0.27          # Chapter 14 lab, load test
+# Optional, install for the parts you run:
+# anthropic                                     # Chapters 7 and 9, Anthropic API
+# peft trl datasets bitsandbytes accelerate     # Chapter 8 Part B (GPU)
+# ragas>=0.2,<0.4 langchain-openai              # Chapter 9 Part C
+# langchain langchain-openai llama-index        # Chapter 11, Section 11.2
+# vllm                                          # Chapter 11, Mode 4 (Linux GPU server)
+# mcp>=2 langgraph                              # Chapter 12
+# openai-whisper coqui-tts                      # Chapter 13 Part B (needs ffmpeg, espeak-ng)
+# Chapters 15, 17 and 19 need only the standard library / NumPy.

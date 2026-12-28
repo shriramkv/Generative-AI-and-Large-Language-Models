@@ -1,0 +1,97 @@
+# Generative AI and Large Language Models: companion code
+
+This is created jointly by Shriram K Vasudevan, Subashri Vasudevan and Arun GK. 
+
+## Setup
+    python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
+    pip install -r requirements.txt
+
+## Contents
+| Folder | File | Book section | Needs |
+|---|---|---|---|
+| chapter-01 | lab-1-1-meet-the-models.ipynb (and .py) | Lab 1.1 | transformers, torch, internet |
+| chapter-02 | sec_2_1_numpy_essentials.py | 2.1 | numpy |
+| chapter-02 | sec_2_1_pytorch_first_model.py | 2.1 | torch |
+| chapter-02 | sec_2_2_tensor_operations.py | 2.2 | numpy |
+| chapter-02 | sec_2_3_softmax_entropy.py | 2.3 | numpy |
+| chapter-02 | sec_2_4_autograd.py | 2.4 | torch |
+| chapter-02 | sec_2_5_optimisers.py | 2.5, Table 2.7, Figure 2.5 | numpy, torch, scikit-learn |
+| chapter-02 | sec_2_6_initialisation.py | 2.6, Table 2.8 | numpy |
+| chapter-02 | sec_2_6_overfitting_experiment.py | 2.6, Figure 2.6 | numpy |
+| chapter-02 | sec_2_7_tiny_cnn.py | 2.7, Table 2.10 | numpy, torch, scikit-learn |
+| chapter-02 | sec_2_8_solved_examples.py | 2.8 | numpy |
+| chapter-02 | lab-2-1-tiny-network.ipynb (and .py) | Lab 2.1 (Section 2.9) | numpy |
+| chapter-03 | sec_3_4_embeddings.py | 3.4 | numpy |
+| chapter-05 | sec_5_2_self_attention.py | 5.2 | numpy |
+| chapter-05 | sec_5_4_positional_encoding.py | 5.4 | numpy |
+| chapter-05 | sec_5_5_causal_mask.py | 5.5 | numpy |
+| chapter-05 | download_data.py | 5.8 | internet |
+| chapter-05 | mini_gpt.py | 5.8, Lab 5.1 | torch (about 7 min on a 2-core CPU) |
+| chapter-05 | visualise_attention.py | 5.9, Figure 5.4 | torch, matplotlib; run mini_gpt.py first |
+| chapter-06 | lab_6_1_part_a_bpe.py | 6.1, Lab 6.1 Part A | input.txt from chapter-05 |
+| chapter-06 | lab_6_1_part_b_tokeniser_languages.py | 6.1, Figure 6.1, Lab 6.1 Part B | tiktoken, internet on first run |
+| chapter-06 | lab_6_1_part_c_kv_cache.py | 6.6, Lab 6.1 Part C | torch; copy mini_gpt.py and minigpt.pt from chapter-05 |
+| chapter-07 | structured.py | 7.4 | pydantic |
+| chapter-07 | load_prompt.py, prompts/*.yaml | 7.5 | pyyaml, jinja2 |
+| chapter-07 | providers.py, workbench.py, claims_eval.jsonl | 7.10, Lab 7.1 | run `python workbench.py stub` offline, or `anthropic` / `openai` with an API key |
+| chapter-08 | lora_experiment.py, data/licences_*.txt | 8.3, 8.10, Lab 8.1 Part A, Table 8.7, Figure 8.4 | torch; copy mini_gpt.py, minigpt.pt and input.txt from chapter-05 (about 12 min on a CPU) |
+| chapter-08 | sec_8_2_memory_estimator.py | 8.2, Table 8.4 | none |
+| chapter-08 | make_sample_data.py, data/train.jsonl, data/valid.jsonl | 8.4 | none |
+| chapter-08 | lab_8_1_part_b_qlora.py | 8.10, Lab 8.1 Part B | GPU with 16 GB or more; transformers, peft, trl, datasets, bitsandbytes, accelerate |
+| chapter-09 | make_corpus.py, nilgiri_kb.json | 9.8 | none (the knowledge base is already included) |
+| chapter-09 | rag_pipeline.py, stopwords.txt | 9.3, 9.4, 9.8 | rank_bm25, wordllama; shared by Parts B and C and by chapters 11 and 13 |
+| chapter-09 | lab_9_1_part_a_retrieval.py | 9.4, Lab 9.1 Part A, Tables 9.5 and 9.6, Figure 9.2 | rank_bm25, wordllama (under a minute) |
+| chapter-09 | lab_9_1_part_b_generate.py | Lab 9.1 Part B | run with `stub` offline, or `anthropic` / `openai` with a key; uses chapter-07/providers.py |
+| chapter-09 | lab_9_1_part_c_ragas_eval.py, test_cases.jsonl | 9.7, Lab 9.1 Part C | ragas, langchain-openai, an API key for the judge |
+| chapter-11 | sec_11_1_transformers_pipeline.py | 11.1 | transformers, accelerate, internet on first run |
+| chapter-11 | sec_11_2_frameworks.py | 11.2 | langchain, langchain-openai, llama-index, an API key |
+| chapter-11 | sec_11_3_call_with_retries.py | 11.3 | none (simulated failures) |
+| chapter-11 | sec_11_4_one_client.py | 11.4 | openai; Ollama or vLLM running |
+| chapter-11 | sec_11_6_gpu_estimator.py | 11.6, Figure 11.2, Table 11.4 | none; matplotlib for `--plot` |
+| chapter-11 | backends.py, lab_11_1_four_modes.py, not_in_kb.txt | 11.7, Lab 11.1, Table 11.6 | run with `stub` offline; then api, inprocess, ollama, vllm |
+| chapter-12 | sec_12_2_agent_loop.py | 12.2 | none offline (scripted model); openai for a live model |
+| chapter-12 | sec_12_3_mcp_po_server.py, sec_12_3_mcp_client_test.py | 12.3 | mcp (Python SDK version 2) |
+| chapter-12 | sec_12_4_langgraph_workflow.py | 12.4, Lab 12.1 exercise 4 | langgraph |
+| chapter-12 | invoice_workflow.py | 12.8, Lab 12.1, Table 12.6 | none |
+| chapter-13 | tiny_diffusion.py | 13.1, Lab 13.1 Part A, Table 13.5, Figure 13.2 | torch (about 15 s on a CPU); matplotlib for `--plot` |
+| chapter-13 | lab_13_1_part_b_assistant.py, field_manual.json, samples/ | 13.3, 13.7, Lab 13.1 Part B | openai-whisper, coqui-tts, openai, rank_bm25, wordllama; ffmpeg and espeak-ng; `--offline` to test |
+| chapter-13 | lab_13_1_part_c_job_card.py, samples/job_card.jpg | 13.2, Lab 13.1 Part C | pydantic, openai and a vision model; `--offline` to test |
+| chapter-13 | make_samples.py | 13.8 | Pillow, coqui-tts (the samples are already included) |
+| chapter-14 | semantic_cache_experiment.py, cache_pairs.json | 14.3, semantic cache limits | wordllama |
+| chapter-14 | quantise_minigpt.py | 14.3, quantisation loss | torch; mini_gpt.py, minigpt.pt and input.txt included in the folder |
+| chapter-14 | cost_model.py | 14.4, cost waterfall | none |
+| chapter-14 | lab/llm_service.py, lab/config.yaml | 14.8, Lab 14.1, serving | fastapi, uvicorn, pyyaml |
+| chapter-14 | lab/loadtest.py | 14.8, Lab 14.1, load test | httpx; run the service first |
+| chapter-14 | eval_gate.py | 14.7, release gate | none (exits non-zero to block a ship) |
+| chapter-15 | defences_experiment.py | 15.4, measuring defences | none |
+| chapter-15 | courier_app.py | 15.7, Lab 15.1, vulnerable vs hardened agent | none |
+| chapter-15 | run_lab.py | 15.7, Lab 15.1 | none |
+| chapter-16 | weat_experiment.py | 16.1, Figure 16.1, WEAT bias test | wordllama, numpy |
+| chapter-17 | roi_model.py | 17.2, Figure 17.1, ROI and tornado sensitivity | numpy |
+| chapter-18 | hybrid_rag_experiment.py | 18.1, Figure 18.1, dense vs lexical vs hybrid retrieval | wordllama, rank_bm25, numpy |
+| chapter-19 | test_time_compute.py | 19.2, Figure 19.1, self-consistency / test-time compute | none |
+
+Run each script from inside its own folder, for example:
+
+    cd chapter-05
+    python download_data.py
+    python mini_gpt.py
+    python visualise_attention.py
+
+## Notes for Chapters 8 to 13
+
+- **Offline first.** Every lab has a way to run without an API key or GPU (`stub`, `--offline`, or a scripted model), so you can check the plumbing before spending anything. Stand-in outputs are labelled as such and say nothing about model quality.
+- **Model names.** Scripts that call a model take its name from the command line or an environment variable (`API_MODEL`, `OLLAMA_MODEL`, `VLLM_MODEL`, `LOCAL_HF_MODEL`, `VISION_MODEL`, `TEXT_MODEL`). Use whichever current models your provider lists.
+- **Shared code.** Chapters 11 and 13 import the Chapter 9 pipeline from `../chapter-09`, and Chapter 9 imports the provider adapters from `../chapter-07`, so keep the folders side by side.
+- **Chapter 12** needs no model at all for the main lab: the agents are rule-based stand-ins, and the exercises replace them with model calls.
+- **Chapter 13 samples** (`belt.jpg`, `job_card.jpg`, `voice_note.wav`) are synthetic, made with `make_samples.py`. Replace them with your own photographs and recordings to judge accuracy.
+- **System packages.** Whisper needs `ffmpeg`; Coqui TTS needs `espeak-ng`. On Ubuntu: `sudo apt install ffmpeg espeak-ng`; on macOS: `brew install ffmpeg espeak-ng`.
+- Libraries for fine-tuning, agents and evaluation change quickly. If an import fails, check the documentation for the version you installed; the comments in each script say which version it was written against.
+
+## Notes for Chapters 14 to 19
+
+- **Fully offline and reproducible.** Every experiment in these chapters runs with no API keys and no network at run time, and each one produces the exact figures and tables in the book on any machine. Each chapter folder also has its own short `README.md`.
+- **Reference outputs included.** Each folder ships the `*_results.json` it produces (for example `quant_results.json`, `weat_results.json`, `roi_results.json`, `hybrid_results.json`, `ttc_results.json`), so you can diff your run against the book's.
+- **Chapter 14** reuses the Chapter 5 MiniGPT; `mini_gpt.py`, `minigpt.pt` and `input.txt` are copied into `chapter-14/` so the quantisation experiment runs on its own. The lab service (`lab/`) is a FastAPI, OpenAI-compatible server with a cache, rate limiter and metrics; run it with `uvicorn lab.llm_service:app` and drive it with `lab/loadtest.py`.
+- **Chapter 15** measures defences, not attacks: the attempts are generated from templates at the pattern level only to score how well each defence holds. The lesson is that guardrails belong in code, as `courier_app.py` shows with its hardened build.
+- **Chapters 16 and 18** reuse the Chapter 9 WordLlama embeddings; **Chapters 17 and 19** need only NumPy or the standard library.
