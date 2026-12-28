@@ -33,6 +33,17 @@ This is created jointly by Shriram K Vasudevan, Subashri Vasudevan and Arun GK.
 | chapter-03 | lab_3_1_part_a_explore.py | 3.9, Lab 3.1 Part A, Table 3.8 | wordllama |
 | chapter-03 | lab_3_1_part_b_train.py | 3.9, Lab 3.1 Part B, Table 3.9 | torch, scikit-learn (under 2 min on a CPU) |
 | chapter-03 | lab_3_1_part_c_visualise.py | 3.9, Lab 3.1 Part C, Figure 3.9 | wordllama, scikit-learn; matplotlib for the map; run Part B first |
+| chapter-04 | data.py | image loading for the whole chapter | numpy, torch, pillow; MNIST downloads itself (11 MB) |
+| chapter-04 | sec_4_2_energy_models.py | 4.2, Table 4.1, Figure 4.2 | torch, scikit-learn (under 2 min on a CPU) |
+| chapter-04 | sec_4_3_vae_numbers.py | 4.3, Solved Examples 4.2 and 4.3 | torch |
+| chapter-04 | sec_4_4_autoregressive_flow.py | 4.4, Figure 4.5 | torch |
+| chapter-04 | sec_4_5_gan_toy.py | 4.5, 4.6, Figure 4.7 | torch (about 5 min on a CPU) |
+| chapter-04 | sec_4_6_conditional_gan.py | 4.6, Figure 4.8 | torch (about 9 min on a 2-core CPU) |
+| chapter-04 | sec_4_7_style_and_cycle.py | 4.7 | numpy |
+| chapter-04 | lab_4_1_part_a_vae.py | 4.3, 4.10, Lab 4.1 Part A, Figure 4.4 | torch (about 2 min on a CPU) |
+| chapter-04 | lab_4_1_part_b_dcgan.py | 4.10, Lab 4.1 Part B, Figure 4.8 | torch; run with `mnist` or `cifar 120` (about 10 min each on a 2-core CPU; uses a GPU if present); torchvision for CIFAR-10 (170 MB download) |
+| chapter-04 | lab_4_1_part_c_compare.py | 4.9, Lab 4.1 Part C, Table 4.7 | torch; run Parts A and B (`mnist`) first |
+| chapter-04 | sec_4_8_detector.py | 4.8, Table 4.5 | torch (about 2 min); run Lab 4.1 Parts A and B (`mnist`) first |
 | chapter-05 | sec_5_2_self_attention.py | 5.2 | numpy |
 | chapter-05 | sec_5_4_positional_encoding.py | 5.4 | numpy |
 | chapter-05 | sec_5_5_causal_mask.py | 5.5 | numpy |
