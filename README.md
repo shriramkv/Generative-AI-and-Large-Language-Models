@@ -83,9 +83,16 @@ This is created jointly by Shriram K Vasudevan, Subashri Vasudevan and Arun GK.
 | chapter-08 | lab_8_1_part_b_try_and_merge.py | 8.10, Lab 8.1 Part B, steps 4 and 5 | run after lab_8_1_part_b_qlora.py, with the same model name |
 | chapter-09 | make_corpus.py, nilgiri_kb.json | 9.8 | none (the knowledge base is already included) |
 | chapter-09 | rag_pipeline.py, stopwords.txt | 9.3, 9.4, 9.8 | rank_bm25, wordllama; shared by Parts B and C and by chapters 11 and 13 |
-| chapter-09 | lab_9_1_part_a_retrieval.py | 9.4, Lab 9.1 Part A, Tables 9.5 and 9.6, Figure 9.2 | rank_bm25, wordllama (under a minute) |
+| chapter-09 | sec_9_2_index_speed.py | 9.2, Figure 9.2 | faiss-cpu, wordllama; copy gutenberg.txt from chapter-03 (about 2 min) |
+| chapter-09 | sec_9_2_chroma_store.py | 9.2, 9.6 | chromadb, rank_bm25, wordllama |
+| chapter-09 | sec_9_3_chunks_and_filters.py | 9.3, Table 9.3 | rank_bm25, wordllama |
+| chapter-09 | sec_9_4_fusion_and_reranking.py | 9.4, Solved Example 9.5 | rank_bm25, wordllama |
+| chapter-09 | sec_9_5_multi_hop.py | 9.5 | rank_bm25, wordllama |
+| chapter-09 | sec_9_6_access_and_poisoning.py | 9.6, Figure 9.5 | rank_bm25, wordllama |
+| chapter-09 | sec_9_7_metrics.py | 9.7, Solved Example 9.9, Table 9.7 | standard library |
+| chapter-09 | lab_9_1_part_a_retrieval.py | 9.4, Lab 9.1 Part A, Tables 9.8 and 9.9, Figure 9.3 | rank_bm25, wordllama (under a minute) |
 | chapter-09 | lab_9_1_part_b_generate.py | Lab 9.1 Part B | run with `stub` offline, or `anthropic` / `openai` with a key; uses chapter-07/providers.py |
-| chapter-09 | lab_9_1_part_c_ragas_eval.py, test_cases.jsonl | 9.7, Lab 9.1 Part C | ragas, langchain-openai, an API key for the judge |
+| chapter-09 | lab_9_1_part_c_ragas_eval.py, test_cases.jsonl | 9.7, Lab 9.1 Part C | ragas 0.4, openai, an API key for the judge |
 | chapter-11 | sec_11_1_transformers_pipeline.py | 11.1 | transformers, accelerate, internet on first run |
 | chapter-11 | sec_11_2_frameworks.py | 11.2 | langchain, langchain-openai, llama-index, an API key |
 | chapter-11 | sec_11_3_call_with_retries.py | 11.3 | none (simulated failures) |

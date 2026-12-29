@@ -19,7 +19,8 @@ httpx>=0.27          # Chapter 14 lab, load test
 # Optional, install for the parts you run:
 # anthropic                                     # Chapters 7 and 9, Anthropic API
 # peft trl datasets bitsandbytes accelerate     # Chapter 8 Part B (GPU)
-# ragas>=0.2,<0.4 langchain-openai              # Chapter 9 Part C
+# ragas>=0.4,<0.5 openai                        # Chapter 9 Part C
+# faiss-cpu chromadb                            # Chapter 9, Section 9.2
 # langchain langchain-openai llama-index        # Chapter 11, Section 11.2
 # vllm                                          # Chapter 11, Mode 4 (Linux GPU server)
 # mcp>=2 langgraph                              # Chapter 12

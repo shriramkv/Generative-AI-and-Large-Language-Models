@@ -1,7 +1,7 @@
 """Lab 9.1, Part A (Section 9.8): measure keyword, dense and hybrid retrieval on the
 Nilgiri Flow Systems knowledge base, and the effect of chunk size and title prefixes.
 
-Reproduces Tables 9.5 and 9.6 and the data for Figure 9.2. Takes under a minute on a laptop.
+Reproduces Tables 9.8 and 9.9 and the data for Figure 9.3. Takes under a minute on a laptop.
     pip install rank_bm25 numpy wordllama
     python lab_9_1_part_a_retrieval.py
 """
@@ -50,16 +50,16 @@ def summarise(res):
 
 n, main = run(50, 10, True)
 s = summarise(main)
-print(f"Table 9.5  ({len(kb['questions'])} questions, {n} chunks of 50 words with titles)")
+print(f"Table 9.8  ({len(kb['questions'])} questions, {n} chunks of 50 words with titles)")
 print(f"{'Retriever':14s} {'Hit@1':>6s} {'Hit@3':>6s} {'Hit@10':>7s} {'MRR':>5s}")
 for name, v in s.items():
     print(f"{name:14s} {v['hit@1']:5d}% {v['hit@3']:5d}% {v['hit@10']:6d}% {v['mrr']:5.2f}")
 
-print("\nFigure 9.2  hit at 3 by question type")
+print("\nFigure 9.3  hit at 3 by question type")
 for name, v in s.items():
     print(f"{name:14s} exact {v['exact']:3d}%   paraphrase {v['paraphrase']:3d}%   general {v['general']:3d}%")
 
-print("\nTable 9.6  chunk size and title prefixes (hit at 3)")
+print("\nTable 9.9  chunk size and title prefixes (hit at 3)")
 sizes = {}
 for label, size, ov, title in (("20-word chunks, with titles", 20, 5, True),
                                ("50-word chunks, with titles", 50, 10, True),

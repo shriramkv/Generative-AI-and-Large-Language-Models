@@ -1,19 +1,17 @@
 """Lab 9.1, Part C (Section 9.8): score generated answers with RAGAS.
 
-RAGAS uses a model as a judge, so this part needs an API key. It was written against
-ragas 0.2 and 0.3; field names and imports change between versions, so if an import fails,
-check the RAGAS documentation for the version you have installed.
+RAGAS uses a model as a judge, so scoring needs an API key. Written for and checked against
+ragas 0.4; names change between versions, so if an import fails, check the RAGAS documentation.
 
-    pip install "ragas>=0.2,<0.4" langchain-openai
+    pip install "ragas>=0.4,<0.5" openai
     export OPENAI_API_KEY=...
     python lab_9_1_part_c_ragas_eval.py openai gpt-4o-mini
 
-The first two arguments choose the model that answers (as in Part B). The judge is set up
-below with OpenAI through LangChain; swap in another provider by changing judge_llm and
-judge_embeddings. `python lab_9_1_part_c_ragas_eval.py stub` builds the records offline
-and stops before scoring, which is useful for checking the data.
+The two arguments choose the model that answers, as in Part B. The judge is set by the
+JUDGE_MODEL variable; use a different, stronger model than the one being judged if you can.
+`python lab_9_1_part_c_ragas_eval.py stub` builds the records offline and stops before scoring.
 """
-import sys, json
+import json, os, sys
 from rag_pipeline import answer, get_backend
 
 backend = sys.argv[1] if len(sys.argv) > 1 else "stub"
@@ -34,20 +32,30 @@ if backend == "stub":
     print("Stub answers are not worth judging; rerun with a real model to score them.")
     sys.exit()
 
-from ragas import EvaluationDataset, evaluate
-from ragas.metrics import Faithfulness, ResponseRelevancy, LLMContextRecall
-from ragas.llms import LangchainLLMWrapper
-from ragas.embeddings import LangchainEmbeddingsWrapper
-from langchain_openai import ChatOpenAI, OpenAIEmbeddings
+import asyncio
+from openai import AsyncOpenAI
+from ragas.embeddings.base import embedding_factory
+from ragas.llms import llm_factory
+from ragas.metrics.collections import AnswerRelevancy, ContextRecall, Faithfulness
 
-judge_llm = LangchainLLMWrapper(ChatOpenAI(model="gpt-4o-mini", temperature=0))
-judge_embeddings = LangchainEmbeddingsWrapper(OpenAIEmbeddings(model="text-embedding-3-small"))
+client = AsyncOpenAI()                     # OPENAI_API_KEY; set OPENAI_BASE_URL for a local server
+judge = llm_factory(os.environ.get("JUDGE_MODEL", "gpt-4o-mini"), client=client)
+embed = embedding_factory("openai", model="text-embedding-3-small", client=client)
+faithfulness, relevancy, recall = Faithfulness(judge), AnswerRelevancy(judge, embed), ContextRecall(judge)
 
-result = evaluate(dataset=EvaluationDataset.from_list(records),
-                  metrics=[Faithfulness(), ResponseRelevancy(), LLMContextRecall()],
-                  llm=judge_llm, embeddings=judge_embeddings)
-print(result)                              # one average score per metric
-df = result.to_pandas()
-df.to_csv("ragas_scores.csv", index=False)
+async def score(r):
+    q, a, c = r["user_input"], r["response"], r["retrieved_contexts"]
+    results = (await faithfulness.ascore(q, a, c), await relevancy.ascore(q, a),
+               await recall.ascore(q, c, r["reference"]))
+    return {"question": q, **dict(zip(("faithfulness", "relevancy", "recall"), (float(x.value) for x in results)))}
+
+async def main():
+    return [await score(r) for r in records]          # one at a time, to stay inside rate limits
+
+scores = asyncio.run(main())
+json.dump(scores, open("ragas_scores.json", "w"), indent=1)
+for m in ("faithfulness", "relevancy", "recall"):
+    print(f"{m:13s} {sum(s[m] for s in scores) / len(scores):.2f}")
 print("\nLowest faithfulness first (inspect these by hand):")
-print(df.sort_values("faithfulness")[["user_input", "faithfulness"]].head(5).to_string(index=False))
+for s in sorted(scores, key=lambda s: s["faithfulness"])[:5]:
+    print(f"  {s['faithfulness']:.2f}  {s['question']}")
