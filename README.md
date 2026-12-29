@@ -93,6 +93,14 @@ This is created jointly by Shriram K Vasudevan, Subashri Vasudevan and Arun GK.
 | chapter-09 | lab_9_1_part_a_retrieval.py | 9.4, Lab 9.1 Part A, Tables 9.8 and 9.9, Figure 9.3 | rank_bm25, wordllama (under a minute) |
 | chapter-09 | lab_9_1_part_b_generate.py | Lab 9.1 Part B | run with `stub` offline, or `anthropic` / `openai` with a key; uses chapter-07/providers.py |
 | chapter-09 | lab_9_1_part_c_ragas_eval.py, test_cases.jsonl | 9.7, Lab 9.1 Part C | ragas 0.4, openai, an API key for the judge |
+| chapter-10 | sec_10_2_metrics.py | 10.2, Solved Example 10.2, Figure 10.2 | numpy, wordllama |
+| chapter-10 | tiny_lm.py | the small transformer used by the next four files | torch |
+| chapter-10 | sec_10_3_contamination.py, contamination.json | 10.3, Table 10.3 | torch (about 30 min on a 2-core CPU; delete the .json file to train again) |
+| chapter-10 | facts.py | 10.5, Figure 10.3 | torch (about 2 min; run this before the next two) |
+| chapter-10 | sec_10_6_uncertainty.py | 10.5, 10.6, Tables 10.5 and 10.6, Figure 10.4 | torch |
+| chapter-10 | sec_10_7_inside.py | 10.7, Figure 10.5 | torch |
+| chapter-10 | make_tamil_set.py, tamil_bank.jsonl | 10.8, Table 10.8 | none (the test set is already included) |
+| chapter-10 | harness.py | 10.8, Lab 10.1, Table 10.9 | none for `words` and `letters`; a key and chapter-07/providers.py for a live model |
 | chapter-11 | sec_11_1_transformers_pipeline.py | 11.1 | transformers, accelerate, internet on first run |
 | chapter-11 | sec_11_2_frameworks.py | 11.2 | langchain, langchain-openai, llama-index, an API key |
 | chapter-11 | sec_11_3_call_with_retries.py | 11.3 | none (simulated failures) |
