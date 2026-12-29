@@ -67,11 +67,20 @@ This is created jointly by Shriram K Vasudevan, Subashri Vasudevan and Arun GK.
 | chapter-06 | lab_6_1_part_c_kv_cache.py | 6.6, Lab 6.1 Part C | torch; copy mini_gpt.py and minigpt.pt from chapter-05 |
 | chapter-07 | structured.py | 7.4 | pydantic |
 | chapter-07 | load_prompt.py, prompts/*.yaml | 7.5 | pyyaml, jinja2 |
+| chapter-07 | sec_7_3_show_your_work.py | 7.3, Solved Example 7.3, Figure 7.2 | torch (about 15 min on a 2-core CPU) |
+| chapter-07 | sec_7_4_constrained_decoding.py | 7.4, Solved Example 7.5 | torch; copy mini_gpt.py, input.txt and minigpt.pt from chapter-05 |
+| chapter-07 | sec_7_6_comparing_prompts.py | 7.6, Solved Examples 7.6 to 7.8, Table 7.7 | numpy |
+| chapter-07 | sec_7_7_context_budget.py | 7.7, Solved Examples 7.9 and 7.10, Figure 7.5 | standard library |
 | chapter-07 | providers.py, workbench.py, claims_eval.jsonl | 7.10, Lab 7.1 | run `python workbench.py stub` offline, or `anthropic` / `openai` with an API key |
-| chapter-08 | lora_experiment.py, data/licences_*.txt | 8.3, 8.10, Lab 8.1 Part A, Table 8.7, Figure 8.4 | torch; copy mini_gpt.py, minigpt.pt and input.txt from chapter-05 (about 12 min on a CPU) |
+| chapter-08 | lora_experiment.py, data/licences_*.txt | 8.10, Lab 8.1 Part A, Table 8.10, Figure 8.7 | torch; copy mini_gpt.py, minigpt.pt and input.txt from chapter-05 (about 12 min on a CPU) |
 | chapter-08 | sec_8_2_memory_estimator.py | 8.2, Table 8.4 | none |
+| chapter-08 | sec_8_3_lora_anatomy.py | 8.3, Solved Examples 8.2 and 8.3 | torch; copy mini_gpt.py, minigpt.pt and input.txt from chapter-05 (about 3 min) |
+| chapter-08 | sec_8_6_grpo.py | 8.5, 8.6, Table 8.6, Figure 8.4 | torch; uses chapter-07/sec_7_3_show_your_work.py (about 10 min on a 2-core CPU) |
+| chapter-08 | sec_8_7_distillation.py | 8.7, Solved Example 8.7, Figure 8.5 | torch, scikit-learn |
+| chapter-08 | sec_8_8_low_resource.py | 8.8, Figure 8.6 | torch, internet; copy mini_gpt.py and input.txt from chapter-05 (about 20 min) |
 | chapter-08 | make_sample_data.py, data/train.jsonl, data/valid.jsonl | 8.4 | none |
 | chapter-08 | lab_8_1_part_b_qlora.py | 8.10, Lab 8.1 Part B | GPU with 16 GB or more; transformers, peft, trl, datasets, bitsandbytes, accelerate |
+| chapter-08 | lab_8_1_part_b_try_and_merge.py | 8.10, Lab 8.1 Part B, steps 4 and 5 | run after lab_8_1_part_b_qlora.py, with the same model name |
 | chapter-09 | make_corpus.py, nilgiri_kb.json | 9.8 | none (the knowledge base is already included) |
 | chapter-09 | rag_pipeline.py, stopwords.txt | 9.3, 9.4, 9.8 | rank_bm25, wordllama; shared by Parts B and C and by chapters 11 and 13 |
 | chapter-09 | lab_9_1_part_a_retrieval.py | 9.4, Lab 9.1 Part A, Tables 9.5 and 9.6, Figure 9.2 | rank_bm25, wordllama (under a minute) |

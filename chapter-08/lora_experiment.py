@@ -1,7 +1,7 @@
 """Lab 8.1 Part A (Section 8.10): LoRA from scratch.
 
 Adapts the Shakespeare MiniGPT from Chapter 5 to software-licence English and compares
-full fine-tuning with LoRA at ranks 2, 8 and 32 (Table 8.7, Figure 8.4):
+full fine-tuning with LoRA at ranks 2, 8 and 32 (Table 8.10, Figure 8.7):
 trainable parameters, loss on an unseen licence, and how much Shakespeare is forgotten.
 
 Before running, copy mini_gpt.py, minigpt.pt and input.txt from chapter-05 into this folder.

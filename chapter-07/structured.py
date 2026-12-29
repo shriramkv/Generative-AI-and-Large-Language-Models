@@ -10,6 +10,7 @@ class Claim(BaseModel):
     summary: str = Field(max_length=200)
 
 # The JSON schema you can pass to a provider's structured-output feature
+schema = Claim.model_json_schema()
 
 def parse_claim(raw_text):
     """Validate a model's reply; return (claim, None) or (None, error message)."""
