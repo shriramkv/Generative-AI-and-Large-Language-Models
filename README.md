@@ -1,6 +1,6 @@
 # Generative AI and Large Language Models: companion code
 
-This is created jointly by Shriram K Vasudevan, Subashri Vasudevan and Arun GK. 
+This is created jointly by Shriram K Vasudevan, Subashri Vasudevan, Arun GK and Giridhararajan R. 
 
 ## Setup
     python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
