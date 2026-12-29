@@ -53,6 +53,15 @@ This is created jointly by Shriram K Vasudevan, Subashri Vasudevan and Arun GK.
 | chapter-05 | sec_5_7_variants.py | 5.8, Table 5.7, Lab 5.1 | torch (3 to 5 min per variant on one CPU core; name the variants you want) |
 | chapter-05 | mini_gpt.py | 5.8, Lab 5.1 | torch (about 7 min on a 2-core CPU) |
 | chapter-05 | visualise_attention.py | 5.9, Figure 5.6 | torch, matplotlib; run mini_gpt.py first |
+| chapter-06 | sec_6_1_worked_bpe.py | Solved Examples 6.1 and 6.2 | standard library |
+| chapter-06 | sec_6_1_udhr_languages.py | 6.1, Table 6.2 | tiktoken, internet on first run |
+| chapter-06 | sec_6_3_data_pipeline.py | 6.3, Solved Example 6.3, Table 6.4 | gutenberg.txt from chapter-03 (run its download_data.py) |
+| chapter-06 | sec_6_4_scaling_law.py | 6.4, Figure 6.3 | torch; copy mini_gpt.py and input.txt from chapter-05 (about 10 min on a 2-core CPU) |
+| chapter-06 | sec_6_4_chinchilla.py | 6.4, Solved Example 6.5, Table 6.5, Figure 6.4 | numpy |
+| chapter-06 | sec_6_5_distributed.py | 6.5, Solved Examples 6.6 and 6.7 | torch |
+| chapter-06 | sec_6_6_cache_growth.py | 6.6, Figure 6.7 | torch |
+| chapter-06 | sec_6_7_decoding.py | 6.7, Solved Examples 6.10 and 6.11, Table 6.8, Figure 6.8 | torch; copy mini_gpt.py, input.txt and minigpt.pt from chapter-05 |
+| chapter-06 | sec_6_9_reading_scores.py | 6.9, Solved Example 6.12 | standard library |
 | chapter-06 | lab_6_1_part_a_bpe.py | 6.1, Lab 6.1 Part A | input.txt from chapter-05 |
 | chapter-06 | lab_6_1_part_b_tokeniser_languages.py | 6.1, Figure 6.1, Lab 6.1 Part B | tiktoken, internet on first run |
 | chapter-06 | lab_6_1_part_c_kv_cache.py | 6.6, Lab 6.1 Part C | torch; copy mini_gpt.py and minigpt.pt from chapter-05 |
@@ -120,3 +129,11 @@ Run each script from inside its own folder, for example:
 - **Chapter 14** reuses the Chapter 5 MiniGPT; `mini_gpt.py`, `minigpt.pt` and `input.txt` are copied into `chapter-14/` so the quantisation experiment runs on its own. The lab service (`lab/`) is a FastAPI, OpenAI-compatible server with a cache, rate limiter and metrics; run it with `uvicorn lab.llm_service:app` and drive it with `lab/loadtest.py`.
 - **Chapter 15** measures defences, not attacks: the attempts are generated from templates at the pattern level only to score how well each defence holds. The lesson is that guardrails belong in code, as `courier_app.py` shows with its hardened build.
 - **Chapters 16 and 18** reuse the Chapter 9 WordLlama embeddings; **Chapters 17 and 19** need only NumPy or the standard library.
+
+## Credits
+
+- **MiniGPT** (`mini_gpt.py`) follows the style of [nanoGPT](https://github.com/karpathy/nanoGPT) by Andrej Karpathy, released under the MIT licence.
+- **Tiny Shakespeare** (`input.txt`) was prepared by Andrej Karpathy from public-domain plays.
+- **Project Gutenberg books** and the **Universal Declaration of Human Rights** translations come from the [NLTK](https://www.nltk.org) corpora.
+- **MNIST** (LeCun and colleagues) and **CIFAR-10** (Krizhevsky) are used in Chapter 4.
+- **WordLlama** (D. Lee Miller, MIT licence) supplies the small embedding model.

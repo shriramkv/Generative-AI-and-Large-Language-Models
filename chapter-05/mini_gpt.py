@@ -1,3 +1,5 @@
+"""MiniGPT: a small character-level transformer (Chapter 5, Section 5.8).
+The design follows the style of nanoGPT by Andrej Karpathy (github.com/karpathy/nanoGPT, MIT licence)."""
 import math
 import torch
 import torch.nn as nn
