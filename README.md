@@ -44,12 +44,15 @@ This is created jointly by Shriram K Vasudevan, Subashri Vasudevan and Arun GK.
 | chapter-04 | lab_4_1_part_b_dcgan.py | 4.10, Lab 4.1 Part B, Figure 4.8 | torch; run with `mnist` or `cifar 120` (about 10 min each on a 2-core CPU; uses a GPU if present); torchvision for CIFAR-10 (170 MB download) |
 | chapter-04 | lab_4_1_part_c_compare.py | 4.9, Lab 4.1 Part C, Table 4.7 | torch; run Parts A and B (`mnist`) first |
 | chapter-04 | sec_4_8_detector.py | 4.8, Table 4.5 | torch (about 2 min); run Lab 4.1 Parts A and B (`mnist`) first |
-| chapter-05 | sec_5_2_self_attention.py | 5.2 | numpy |
+| chapter-05 | download_data.py | 5.8 | internet (run this first) |
+| chapter-05 | sec_5_1_quadratic_cost.py | 5.1 | torch |
+| chapter-05 | sec_5_2_self_attention.py | 5.2, Solved Example 5.1 | numpy |
+| chapter-05 | sec_5_3_to_5_7_worked_numbers.py | Solved Examples 5.2 to 5.8 | numpy |
 | chapter-05 | sec_5_4_positional_encoding.py | 5.4 | numpy |
 | chapter-05 | sec_5_5_causal_mask.py | 5.5 | numpy |
-| chapter-05 | download_data.py | 5.8 | internet |
+| chapter-05 | sec_5_7_variants.py | 5.8, Table 5.7, Lab 5.1 | torch (3 to 5 min per variant on one CPU core; name the variants you want) |
 | chapter-05 | mini_gpt.py | 5.8, Lab 5.1 | torch (about 7 min on a 2-core CPU) |
-| chapter-05 | visualise_attention.py | 5.9, Figure 5.4 | torch, matplotlib; run mini_gpt.py first |
+| chapter-05 | visualise_attention.py | 5.9, Figure 5.6 | torch, matplotlib; run mini_gpt.py first |
 | chapter-06 | lab_6_1_part_a_bpe.py | 6.1, Lab 6.1 Part A | input.txt from chapter-05 |
 | chapter-06 | lab_6_1_part_b_tokeniser_languages.py | 6.1, Figure 6.1, Lab 6.1 Part B | tiktoken, internet on first run |
 | chapter-06 | lab_6_1_part_c_kv_cache.py | 6.6, Lab 6.1 Part C | torch; copy mini_gpt.py and minigpt.pt from chapter-05 |
