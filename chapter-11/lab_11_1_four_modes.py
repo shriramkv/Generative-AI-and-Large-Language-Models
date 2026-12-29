@@ -1,5 +1,5 @@
 """Lab 11.1 (Section 11.7): run the Chapter 9 service assistant in four deployment modes
-and fill in Table 11.6.
+and fill in Table 11.11.
 
     python lab_11_1_four_modes.py stub                  # offline check of the harness
     python lab_11_1_four_modes.py api                   # Mode 1, commercial API

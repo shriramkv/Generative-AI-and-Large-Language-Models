@@ -22,6 +22,10 @@ httpx>=0.27          # Chapter 14 lab, load test
 # ragas>=0.4,<0.5 openai                        # Chapter 9 Part C
 # faiss-cpu chromadb                            # Chapter 9, Section 9.2
 # langchain langchain-openai llama-index        # Chapter 11, Section 11.2
+# datasets accelerate sentencepiece             # Chapter 11, Section 11.1 (own model)
+# anthropic google-genai                        # Chapter 11, Section 11.3
+# hypothesis                                    # Chapter 11, Section 11.5
+# llama.cpp (github.com/ggml-org/llama.cpp)     # Chapter 11, Sections 11.4 and 11.6; build it or download a release
 # vllm                                          # Chapter 11, Mode 4 (Linux GPU server)
 # mcp>=2 langgraph                              # Chapter 12
 # openai-whisper coqui-tts                      # Chapter 13 Part B (needs ffmpeg, espeak-ng)

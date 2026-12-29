@@ -8,6 +8,7 @@ Fill in the model names below, or set them as environment variables, before runn
     API_MODEL       a current mid-sized model from your provider (uses OPENAI_API_KEY,
                     and OPENAI_BASE_URL if your provider offers an OpenAI-compatible endpoint)
     OLLAMA_MODEL    for example a 4-bit 8B model you have pulled with `ollama pull`
+    OLLAMA_BASE_URL only if the local server is elsewhere, e.g. http://localhost:8080/v1 for llama-server
     VLLM_HOST       the address of your GPU server, for example 203.0.113.10
     VLLM_MODEL      the Hugging Face id of the same model as Ollama, in 16-bit
     LOCAL_HF_MODEL  a small instruction-tuned model for Mode 2, about 1 to 3B parameters
@@ -17,7 +18,7 @@ import os, random, time
 ENDPOINTS = {
     "api":    dict(base_url=os.getenv("OPENAI_BASE_URL"),
                    model=os.getenv("API_MODEL", "<provider-model-id>")),
-    "ollama": dict(base_url="http://localhost:11434/v1",
+    "ollama": dict(base_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434/v1"),
                    model=os.getenv("OLLAMA_MODEL", "<ollama-model-name>")),
     "vllm":   dict(base_url=f"http://{os.getenv('VLLM_HOST', 'localhost')}:8000/v1",
                    model=os.getenv("VLLM_MODEL", "<hf-model-id>")),

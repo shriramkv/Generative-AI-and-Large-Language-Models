@@ -102,11 +102,20 @@ This is created jointly by Shriram K Vasudevan, Subashri Vasudevan and Arun GK.
 | chapter-10 | make_tamil_set.py, tamil_bank.jsonl | 10.8, Table 10.8 | none (the test set is already included) |
 | chapter-10 | harness.py | 10.8, Lab 10.1, Table 10.9 | none for `words` and `letters`; a key and chapter-07/providers.py for a live model |
 | chapter-11 | sec_11_1_transformers_pipeline.py | 11.1 | transformers, accelerate, internet on first run |
+| chapter-11 | sec_11_1_safe_loading.py | 11.1 | torch, safetensors |
+| chapter-11 | sec_11_1_own_model.py | 11.1, Solved Example 11.1 | transformers, datasets, accelerate, sentencepiece, torch; copy gutenberg.txt from chapter-03 (about 7 min on a 2-core CPU) |
 | chapter-11 | sec_11_2_frameworks.py | 11.2 | langchain, langchain-openai, llama-index, an API key |
+| chapter-11 | sec_11_2_look_inside.py | 11.2, Table 11.1 | llama-index-core, langchain, wordllama (offline); uses chapter-09 |
+| chapter-11 | sec_11_3_three_shapes.py | 11.3 | openai, anthropic, google-genai (offline, or `--send` with a key) |
 | chapter-11 | sec_11_3_call_with_retries.py | 11.3 | none (simulated failures) |
+| chapter-11 | sec_11_3_backoff.py | 11.3, Table 11.4 | none |
+| chapter-11 | sec_11_4_batching.py | 11.4, Solved Example 11.5 | none |
+| chapter-11 | sec_11_4_local_server.py | 11.4, Table 11.6 | llama.cpp, openai; run sec_11_1_own_model.py first |
 | chapter-11 | sec_11_4_one_client.py | 11.4 | openai; Ollama or vLLM running |
-| chapter-11 | sec_11_6_gpu_estimator.py | 11.6, Figure 11.2, Table 11.4 | none; matplotlib for `--plot` |
-| chapter-11 | backends.py, lab_11_1_four_modes.py, not_in_kb.txt | 11.7, Lab 11.1, Table 11.6 | run with `stub` offline; then api, inprocess, ollama, vllm |
+| chapter-11 | sec_11_5_testing_generated_code.py | 11.5, Figure 11.3 | hypothesis |
+| chapter-11 | sec_11_6_gpu_estimator.py | 11.6, Figures 11.4 and 11.5, Solved Examples 11.7 and 11.8 | none |
+| chapter-11 | sec_11_6_measure_ceiling.py | 11.6, Table 11.8 | llama.cpp, transformers, torch; 4 GB of free disk; run sec_11_1_own_model.py first |
+| chapter-11 | backends.py, lab_11_1_four_modes.py, not_in_kb.txt | 11.7, Lab 11.1, Table 11.11 | run with `stub` offline; then api, inprocess, ollama, vllm |
 | chapter-12 | sec_12_2_agent_loop.py | 12.2 | none offline (scripted model); openai for a live model |
 | chapter-12 | sec_12_3_mcp_po_server.py, sec_12_3_mcp_client_test.py | 12.3 | mcp (Python SDK version 2) |
 | chapter-12 | sec_12_4_langgraph_workflow.py | 12.4, Lab 12.1 exercise 4 | langgraph |
