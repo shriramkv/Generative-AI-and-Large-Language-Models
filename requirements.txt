@@ -27,6 +27,6 @@ httpx>=0.27          # Chapter 14 lab, load test
 # hypothesis                                    # Chapter 11, Section 11.5
 # llama.cpp (github.com/ggml-org/llama.cpp)     # Chapter 11, Sections 11.4 and 11.6; build it or download a release
 # vllm                                          # Chapter 11, Mode 4 (Linux GPU server)
-# mcp>=2 langgraph                              # Chapter 12
+# mcp>=2 langgraph a2a-sdk>=1                   # Chapter 12
 # openai-whisper coqui-tts                      # Chapter 13 Part B (needs ffmpeg, espeak-ng)
 # Chapters 15, 17 and 19 need only the standard library / NumPy.

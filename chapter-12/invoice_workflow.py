@@ -1,6 +1,6 @@
 """Lab 12.1 (Section 12.8): a multi-agent accounts-payable workflow with three-way matching.
 
-Runs fully offline with rule-based stand-ins for the model and reproduces Table 12.6 and the
+Runs fully offline with rule-based stand-ins for the model and reproduces Table 12.9 and the
 MRW-125 trace. Exercise 1 replaces intake_agent with a model call that returns the Invoice
 schema (Section 7.4); the other scripts in this folder show the agent loop, an MCP server
 and the LangGraph version. All companies, people and numbers are fictional.

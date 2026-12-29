@@ -116,10 +116,16 @@ This is created jointly by Shriram K Vasudevan, Subashri Vasudevan and Arun GK.
 | chapter-11 | sec_11_6_gpu_estimator.py | 11.6, Figures 11.4 and 11.5, Solved Examples 11.7 and 11.8 | none |
 | chapter-11 | sec_11_6_measure_ceiling.py | 11.6, Table 11.8 | llama.cpp, transformers, torch; 4 GB of free disk; run sec_11_1_own_model.py first |
 | chapter-11 | backends.py, lab_11_1_four_modes.py, not_in_kb.txt | 11.7, Lab 11.1, Table 11.11 | run with `stub` offline; then api, inprocess, ollama, vllm |
+| chapter-12 | sec_12_1_four_agents.py | 12.1, Table 12.2 | numpy (under a minute) |
 | chapter-12 | sec_12_2_agent_loop.py | 12.2 | none offline (scripted model); openai for a live model |
+| chapter-12 | sec_12_2_safe_retries.py | 12.2 | none |
 | chapter-12 | sec_12_3_mcp_po_server.py, sec_12_3_mcp_client_test.py | 12.3 | mcp (Python SDK version 2) |
+| chapter-12 | sec_12_3_agent_card.py | 12.3 | a2a-sdk |
 | chapter-12 | sec_12_4_langgraph_workflow.py | 12.4, Lab 12.1 exercise 4 | langgraph |
-| chapter-12 | invoice_workflow.py | 12.8, Lab 12.1, Table 12.6 | none |
+| chapter-12 | sec_12_6_chains.py | 12.6, Solved Example 12.5 | none |
+| chapter-12 | sec_12_7_reliability.py | 12.7, Solved Example 12.6, Figure 12.5 | none |
+| chapter-12 | invoice_workflow.py | 12.8, Lab 12.1, Table 12.9 | none |
+| chapter-12 | sec_12_8_fault_injection.py | 12.8, Lab 12.1, Table 12.10 | none |
 | chapter-13 | tiny_diffusion.py | 13.1, Lab 13.1 Part A, Table 13.5, Figure 13.2 | torch (about 15 s on a CPU); matplotlib for `--plot` |
 | chapter-13 | lab_13_1_part_b_assistant.py, field_manual.json, samples/ | 13.3, 13.7, Lab 13.1 Part B | openai-whisper, coqui-tts, openai, rank_bm25, wordllama; ffmpeg and espeak-ng; `--offline` to test |
 | chapter-13 | lab_13_1_part_c_job_card.py, samples/job_card.jpg | 13.2, Lab 13.1 Part C | pydantic, openai and a vision model; `--offline` to test |
