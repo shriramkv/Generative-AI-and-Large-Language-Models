@@ -147,9 +147,11 @@ This is created jointly by Shriram K Vasudevan, Subashri Vasudevan, Arun GK and 
 | chapter-14 | eval_gate.py, prompts/ | 14.6, 14.7, Lab 14.1 Part D | rank_bm25, wordllama and the folder chapter-09; runs offline, or `--backend openai` or `anthropic` |
 | chapter-14 | lab/llm_service.py, lab/config.yaml | 14.8, Lab 14.1 Part A | fastapi, uvicorn, pyyaml, prometheus_client |
 | chapter-14 | lab/loadtest.py | 14.8, Lab 14.1 Part B, Table 14.11 | httpx; run the service first |
-| chapter-15 | defences_experiment.py | 15.4, measuring defences | none |
-| chapter-15 | courier_app.py | 15.7, Lab 15.1, vulnerable vs hardened agent | none |
-| chapter-15 | run_lab.py | 15.7, Lab 15.1 | none |
+| chapter-15 | courier_app.py | 15.4, 15.7, Lab 15.1 | none |
+| chapter-15 | run_lab.py | 15.4, 15.7, Lab 15.1, Table 15.5, Figure 15.3 | none (exits non-zero if an attack succeeds) |
+| chapter-15 | filter_statistics.py | 15.4, Table 15.2, Solved Example 15.2 | none |
+| chapter-15 | personal_data.py | 15.6 | none |
+| chapter-15 | memorise_secret.py | 15.6, Table 15.4, Figure 15.4 | torch (about 12 min on a 2-core CPU); mini_gpt.py, minigpt.pt and input.txt included |
 | chapter-16 | weat_experiment.py | 16.1, Figure 16.1, WEAT bias test | wordllama, numpy |
 | chapter-17 | roi_model.py | 17.2, Figure 17.1, ROI and tornado sensitivity | numpy |
 | chapter-18 | hybrid_rag_experiment.py | 18.1, Figure 18.1, dense vs lexical vs hybrid retrieval | wordllama, rank_bm25, numpy |

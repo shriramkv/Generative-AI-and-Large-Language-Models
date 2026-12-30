@@ -1,20 +1,17 @@
 # Chapter 15: Security, Safety and Guardrails
 
-Experiments that measure **defences**, not attacks. The attack attempts are generated from templates at the pattern level purely to score how well each defence holds; there is no usable attack recipe here, by design.
+These programs measure **defences**. The attempts are simple templates against the small, fictional application in this folder. Attack only this application, or systems whose owner has given you written permission.
 
-## Files
-
-- `defences_experiment.py` — generates templated attempt variants against an over-obedient model and measures how far each defence layer (none, prompt-only, input filter, code checks) reduces success. Standard library only.
-- `courier_app.py` — a `VulnerableCourier` and a `HardenedCourier` side by side. The hardened version checks ownership and eligibility **in code**, not in the prompt, so a crafted request cannot talk it into acting outside its authority.
-- `run_lab.py` — runs four goals (including an indirect-injection attempt) against both builds and reports the success rate of each.
-
-## Run
+- `courier_app.py`: a courier assistant whose controls can be switched on one at a time. Its built-in model obeys every instruction that it can read, which is the worst case.
+- `run_lab.py`: 54 attempts at five goals and 24 honest requests against each build. Exits with an error if the checks in code let one attack through, so it can serve as a release gate.
+- `filter_statistics.py`: a learned filter, what it misses, and why most alarms are false.
+- `personal_data.py`: masking personal data with patterns and a check digit, and what that misses. All numbers are invented.
+- `memorise_secret.py`: how repetition makes a small language model remember a secret. Needs `torch`, about 12 minutes on a CPU.
 
 ```bash
-python3 defences_experiment.py
-python3 run_lab.py
+python run_lab.py
+python filter_statistics.py
+python personal_data.py
 ```
 
-`defence_results.json` and `lab_results.json` hold the book's runs: defences drop attempt success from 100% (none) to 0% (code checks), and the hardened agent resists everything the vulnerable one falls to.
-
-The lesson: guardrails belong in code. A prompt instruction to "only act on the user's own data" can be argued away; a function that checks ownership before acting cannot.
+The `.json` files hold the runs printed in the book. The lesson: a rule in the prompt can be argued away, and a check in code cannot.

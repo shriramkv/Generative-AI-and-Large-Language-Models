@@ -31,4 +31,4 @@ httpx>=0.27          # Chapter 14 lab, load test
 # mcp>=2 langgraph a2a-sdk>=1                   # Chapter 12
 # openai-whisper coqui-tts                      # Chapter 13 Part B (needs ffmpeg, espeak-ng)
 # music21 pocketsphinx                          # Chapter 13, Sections 13.3 and 13.4
-# Chapters 15, 17 and 19 need only the standard library / NumPy.
+# Chapters 15, 17 and 19 need only the standard library / NumPy (Section 15.6 also uses torch).
