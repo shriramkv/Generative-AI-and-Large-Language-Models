@@ -126,16 +126,27 @@ This is created jointly by Shriram K Vasudevan, Subashri Vasudevan, Arun GK and 
 | chapter-12 | sec_12_7_reliability.py | 12.7, Solved Example 12.6, Figure 12.5 | none |
 | chapter-12 | invoice_workflow.py | 12.8, Lab 12.1, Table 12.9 | none |
 | chapter-12 | sec_12_8_fault_injection.py | 12.8, Lab 12.1, Table 12.10 | none |
-| chapter-13 | tiny_diffusion.py | 13.1, Lab 13.1 Part A, Table 13.5, Figure 13.2 | torch (about 15 s on a CPU); matplotlib for `--plot` |
-| chapter-13 | lab_13_1_part_b_assistant.py, field_manual.json, samples/ | 13.3, 13.7, Lab 13.1 Part B | openai-whisper, coqui-tts, openai, rank_bm25, wordllama; ffmpeg and espeak-ng; `--offline` to test |
+| chapter-13 | tiny_diffusion.py | 13.1, Lab 13.1 Part A, Table 13.11, Figure 13.2 | torch (about 15 s on a CPU); matplotlib for `--plot` |
+| chapter-13 | guided_digits.py, guided_digits.pt, data.py | 13.1, Tables 13.1 and 13.2, Figure 13.3 | torch, pillow (about 3 min with the trained model included; delete the .pt file to train again, about 15 min) |
+| chapter-13 | tiny_clip.py | 13.2, Table 13.3 | torch (about 2 min) |
+| chapter-13 | speech_basics.py | 13.3, Table 13.5, Figure 13.5, Solved Example 13.5 | numpy; pocketsphinx for `--recognise` |
+| chapter-13 | make_tunes.py | 13.4 (run this first) | music21 (under a minute; writes tunes.json) |
+| chapter-13 | tune_models.py | 13.4, Table 13.7, Figure 13.6 | torch (about 8 min on a 2-core CPU) |
+| chapter-13 | video_sampling.py | 13.5, Solved Example 13.9 | none |
+| chapter-13 | level_maker.py | 13.6 | none |
+| chapter-13 | lab_13_1_part_b_assistant.py, field_manual.json, samples/ | 13.3, 13.8, Lab 13.1 Part B | openai-whisper, coqui-tts, openai, rank_bm25, wordllama; ffmpeg and espeak-ng; `--offline` to test |
 | chapter-13 | lab_13_1_part_c_job_card.py, samples/job_card.jpg | 13.2, Lab 13.1 Part C | pydantic, openai and a vision model; `--offline` to test |
 | chapter-13 | make_samples.py | 13.8 | Pillow, coqui-tts (the samples are already included) |
-| chapter-14 | semantic_cache_experiment.py, cache_pairs.json | 14.3, semantic cache limits | wordllama |
-| chapter-14 | quantise_minigpt.py | 14.3, quantisation loss | torch; mini_gpt.py, minigpt.pt and input.txt included in the folder |
-| chapter-14 | cost_model.py | 14.4, cost waterfall | none |
-| chapter-14 | lab/llm_service.py, lab/config.yaml | 14.8, Lab 14.1, serving | fastapi, uvicorn, pyyaml |
-| chapter-14 | lab/loadtest.py | 14.8, Lab 14.1, load test | httpx; run the service first |
-| chapter-14 | eval_gate.py | 14.7, release gate | none (exits non-zero to block a ship) |
+| chapter-14 | serving_sim.py | 14.2, Table 14.2, Figure 14.3 | none (about a minute) |
+| chapter-14 | speculative_decoding.py | 14.2, Table 14.3 | torch; mini_gpt.py, minigpt.pt and input.txt included |
+| chapter-14 | quantise_minigpt.py | 14.3, Table 14.5 | torch; same model files |
+| chapter-14 | prune_minigpt.py | 14.3, Table 14.6, Figure 14.4 | torch (about 5 min on a 2-core CPU) |
+| chapter-14 | semantic_cache_experiment.py, cache_pairs.json | 14.3, Figure 14.5 | wordllama |
+| chapter-14 | cost_model.py | 14.4, Figure 14.6 | none |
+| chapter-14 | release_statistics.py | 14.5, 14.6, Tables 14.8 and 14.10 | none (under a minute) |
+| chapter-14 | eval_gate.py, prompts/ | 14.6, 14.7, Lab 14.1 Part D | rank_bm25, wordllama and the folder chapter-09; runs offline, or `--backend openai` or `anthropic` |
+| chapter-14 | lab/llm_service.py, lab/config.yaml | 14.8, Lab 14.1 Part A | fastapi, uvicorn, pyyaml, prometheus_client |
+| chapter-14 | lab/loadtest.py | 14.8, Lab 14.1 Part B, Table 14.11 | httpx; run the service first |
 | chapter-15 | defences_experiment.py | 15.4, measuring defences | none |
 | chapter-15 | courier_app.py | 15.7, Lab 15.1, vulnerable vs hardened agent | none |
 | chapter-15 | run_lab.py | 15.7, Lab 15.1 | none |

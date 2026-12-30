@@ -1,7 +1,7 @@
 """Lab 13.1, Part A (Section 13.8): a denoising diffusion model (DDPM) on 2D points.
 
 The data is a spiral; the model learns to turn Gaussian noise into points on the spiral.
-Reproduces Table 13.5 and the data for Figure 13.2. Trains in about 15 seconds on a CPU.
+Reproduces Table 13.11 and the data for Figure 13.2. Trains in about 15 seconds on a CPU.
     python tiny_diffusion.py            # prints the table, writes snapshots.json
     python tiny_diffusion.py --plot     # also saves figure_13_2.png (needs matplotlib)
 For exercise 1, change T below to 50 or 20; for exercise 2, replace spiral() with two circles.

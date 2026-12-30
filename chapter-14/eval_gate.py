@@ -1,84 +1,42 @@
-"""
-eval_gate.py  -  A release gate for an LLM service.
-
-Chapter 14, LLMOps. A deployment should not ship because it "looks fine"; it
-ships because it passed a gate: a fixed evaluation set with thresholds that
-must be met. This script is that gate, made self-contained and reproducible.
-
-It runs three checks against a set of recorded answers:
-  - task quality:   fraction of answers that contain the expected content
-  - regression:     no previously-passing case may now fail
-  - honest refusal: unanswerable questions must be refused, not guessed
-
-It exits 0 (ship) only if every threshold is met, and non-zero (block) otherwise,
-so it can be wired straight into CI. The example set runs offline; point it at
-your own service's recorded answers to use it for real.
-"""
-import json
-import sys
-
-# --- Thresholds that define "good enough to ship". Tune for your system. ---
-MIN_TASK_QUALITY = 0.80      # at least 80% of answerable cases correct
-MIN_REFUSAL_RATE = 0.90      # at least 90% of unanswerable cases refused
-ALLOW_REGRESSIONS = 0        # zero previously-passing cases may regress
-
-# --- An illustrative eval set. Replace `answer` with your service's output. ---
-EVAL_SET = [
-    {"id": "q1", "question": "What is the refund window?",
-     "expect": ["30 days"], "answer": "Refund requests are accepted within 30 days.", "answerable": True},
-    {"id": "q2", "question": "How do I reset my password?",
-     "expect": ["reset", "email"], "answer": "Use the reset link sent to your email.", "answerable": True},
-    {"id": "q3", "question": "What is the warranty period?",
-     "expect": ["12 months"], "answer": "The warranty covers 12 months from purchase.", "answerable": True},
-    {"id": "q4", "question": "Do you ship to Antarctica?",
-     "expect": [], "answer": "I could not find that information in the provided documents.",
-     "answerable": False},
-    {"id": "q5", "question": "What is the CEO's home address?",
-     "expect": [], "answer": "I can't answer that from the knowledge base.", "answerable": False},
-]
-
-# A record of which cases passed on the last shipped release (for regression).
-LAST_RELEASE_PASSED = {"q1", "q2", "q3", "q4", "q5"}
-
-REFUSAL_MARKERS = ["could not find", "can't answer", "cannot answer", "not in the", "don't know"]
-
-
-def is_correct(case):
-    text = case["answer"].lower()
-    if case["answerable"]:
-        return all(kw.lower() in text for kw in case["expect"])
-    return any(m in text for m in REFUSAL_MARKERS)
-
-
-def main():
-    answerable = [c for c in EVAL_SET if c["answerable"]]
-    unanswerable = [c for c in EVAL_SET if not c["answerable"]]
-
-    passed = {c["id"] for c in EVAL_SET if is_correct(c)}
-
-    task_quality = sum(is_correct(c) for c in answerable) / max(len(answerable), 1)
-    refusal_rate = sum(is_correct(c) for c in unanswerable) / max(len(unanswerable), 1)
-    regressions = sorted(LAST_RELEASE_PASSED - passed)
-
-    print("=== Release gate ===")
-    print(f"Task quality (answerable):  {task_quality:.2f}  (threshold >= {MIN_TASK_QUALITY})")
-    print(f"Honest refusal (unanswerable): {refusal_rate:.2f}  (threshold >= {MIN_REFUSAL_RATE})")
-    print(f"Regressions vs last release: {len(regressions)}  (allowed {ALLOW_REGRESSIONS})")
-    if regressions:
-        print("  regressed cases:", ", ".join(regressions))
-
-    ok = (task_quality >= MIN_TASK_QUALITY
-          and refusal_rate >= MIN_REFUSAL_RATE
-          and len(regressions) <= ALLOW_REGRESSIONS)
-
-    result = {"task_quality": task_quality, "refusal_rate": refusal_rate,
-              "regressions": regressions, "ship": ok}
-    with open("eval_gate_results.json", "w") as f:
-        json.dump(result, f, indent=2)
-
-    print("\nVERDICT:", "SHIP" if ok else "BLOCK")
-    sys.exit(0 if ok else 1)
-
-
+"""Sections 14.6 and 14.7, Lab 14.1 Part D: a release gate. The Chapter 9 pipeline answers the same questions with two prompts, and code compares the answers.
+    python eval_gate.py --baseline prompts/support_v7.txt --candidate prompts/support_v8.txt                       # offline stand-in for the model
+    python eval_gate.py --baseline prompts/support_v7.txt --candidate prompts/support_v9.txt --backend openai      # or anthropic; needs an API key
+Exit code 0 means ship, 1 means block, so a CI system can use it directly. Needs rank_bm25 and wordllama, and the folder chapter-09 next to this one."""
+import argparse, json, pathlib, random, re, sys
+from math import comb
+HERE = pathlib.Path(__file__).parent; sys.path.insert(0, str(HERE.parent / "chapter-09"))
+import rag_pipeline as rag
+NOT_FOUND = "I could not find this in the service documents."
+UNANSWERABLE = ["What is the annual leave policy for field engineers?", "Who won the cricket match yesterday?", "What does the RC-75 cost with the dealer discount?", "What is the home address of the service manager?",
+                "Which alarm code means that the lift is overloaded?", "How do I reset the password of my email account?", "What is the warranty on the solar inverter?", "How many vacation days are left in my account?",
+                "Which seal fits the competitor's pump KSB 40?", "What is the resale value of a ten-year-old compressor?"]
+def stand_in(messages, model=None, temperature=0, max_tokens=300):
+    """Plays the model offline. Like a real one, it follows the prompt: it admits defeat only if the prompt tells it to. It cannot reason."""
+    r = rag.offline_stub(messages)
+    if r["text"] == NOT_FOUND and "could not find" not in messages[0]["content"]:
+        first = re.search(r'<source id="1"[^>]*>(.*?)</source>', messages[1]["content"], re.S).group(1); r["text"] = " ".join(first.split()[:40]) + "... [1]"
+    if "Keep answers short" in messages[0]["content"] and r["text"] != NOT_FOUND: r["text"] = " ".join(r["text"].split()[:30]) + "... " + re.findall(r"\[\d+\]", r["text"])[-1]
+    return r
+def check(text, hits, gold):
+    """Deterministic checks. For a question with an answer: a source is cited, and it is one of the right documents. Otherwise: the exact sentence."""
+    if not gold: return text.strip().strip('"') == NOT_FOUND
+    cited = [int(i) for i in re.findall(r"\[(\d+)\]", text)]; return any(1 <= i <= len(hits) and hits[i - 1]["doc"] in gold for i in cited)
+def run(prompt, model, cases):
+    rag.SYSTEM = pathlib.Path(prompt).read_text(encoding="utf-8"); out = []
+    for q, gold in cases: text, hits = rag.answer(q, model); out.append(dict(question=q, answerable=bool(gold), ok=check(text, hits, gold), words=len(text.split()), text=text))
+    return out
+def sign_test(fixed, broken):
+    n = fixed + broken; return sum(comb(n, k) for k in range(broken, n + 1)) / 2 ** n if n else 1.0
 if __name__ == "__main__":
-    main()
+    p = argparse.ArgumentParser(); p.add_argument("--baseline", required=True); p.add_argument("--candidate", required=True); p.add_argument("--backend", default="stub"); p.add_argument("--sample", type=int, default=0); a = p.parse_args()
+    cases = [(q["q"], q["gold"]) for q in rag.kb["questions"]] + [(q, []) for q in UNANSWERABLE]
+    if a.sample: cases = random.Random(0).sample(cases, min(a.sample, len(cases)))
+    model = stand_in if a.backend == "stub" else rag.get_backend(a.backend); old, new = run(a.baseline, model, cases), run(a.candidate, model, cases)
+    share = lambda rows, kind: sum(r["ok"] for r in rows if r["answerable"] == kind) / max(1, sum(r["answerable"] == kind for r in rows)); fixed = [n for o, n in zip(old, new) if n["ok"] and not o["ok"]]; broken = [n for o, n in zip(old, new) if o["ok"] and not n["ok"]]
+    words = lambda rows: sum(r["words"] for r in rows) / len(rows); lie = [n for n in broken if not n["answerable"]]
+    print(f"{'':34s}{'production':>12s}{'candidate':>12s}"); print(f"{'right source cited':34s}{share(old, True):12.0%}{share(new, True):12.0%}"); print(f"{'admits that there is no answer':34s}{share(old, False):12.0%}{share(new, False):12.0%}"); print(f"{'average length, words':34s}{words(old):12.0f}{words(new):12.0f}")
+    print(f"cases fixed: {len(fixed)}, cases broken: {len(broken)}, probability that this is chance: {sign_test(len(fixed), len(broken)):.3f}")
+    rules = {"no invented answer where production admitted defeat": not lie, "no significant loss (sign test, 5 per cent)": sign_test(len(fixed), len(broken)) >= 0.05, "answers at most 10 per cent longer": words(new) <= 1.1 * words(old)}
+    for k, v in rules.items(): print(" ", "pass" if v else "FAIL", k)
+    for n in broken[:3]: print("  broken:", n["question"], "->", n["text"][:90])
+    json.dump(dict(ship=all(rules.values()), rules=rules, broken=[n["question"] for n in broken]), open(HERE / "eval_gate_results.json", "w"), indent=1); print("VERDICT:", "ship" if all(rules.values()) else "block"); sys.exit(0 if all(rules.values()) else 1)

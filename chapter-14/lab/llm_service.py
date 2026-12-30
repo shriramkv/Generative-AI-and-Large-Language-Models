@@ -2,7 +2,7 @@
 
 An OpenAI-compatible endpoint in front of any model backend, with the production basics of Chapter 14:
 pinned configuration, a timeout, a per-user rate limit, an exact-match response cache, one structured
-log record per call (Table 14.4) and Prometheus metrics (Section 14.5).
+log record per call (Table 14.7) and Prometheus metrics (Section 14.5).
 
     pip install fastapi uvicorn prometheus_client pyyaml openai
     uvicorn llm_service:app --port 8080          # backend: stub runs fully offline

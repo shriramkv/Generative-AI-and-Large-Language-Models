@@ -1,6 +1,6 @@
 """Lab 13.1, Part B (Section 13.8): an assistant that sees, listens and speaks.
 
-Late fusion (Figure 13.4): the voice note becomes text with Whisper, the photo becomes text
+Late fusion (Figure 13.7): the voice note becomes text with Whisper, the photo becomes text
 with a vision model, the Chapter 9 hybrid search finds the manual page, a language model
 writes a short spoken-style answer, and Coqui TTS reads it out.
 
