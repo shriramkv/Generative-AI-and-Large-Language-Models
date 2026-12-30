@@ -1,17 +1,24 @@
 # Chapter 19: The Future of Generative AI
 
-One experiment: the exact mathematics of test-time compute.
+Four small programs behind the numbers in this chapter. Everything runs offline, and all data are invented or computed.
 
-## Files
+| File | What it shows | Time |
+|---|---|---|
+| `test_time_compute.py` | The textbook curve: majority voting over N independent attempts, computed exactly | instant |
+| `voting_reality.py` | The same with correlated attempts, hopeless questions and an imperfect checker | seconds |
+| `small_and_large.py` | A small and a large network on the same task, and a cascade between them | about 3 minutes |
+| `surrogate.py` | A network that imitates a physics simulation, and where it stops being reliable | about 1 minute |
 
-- `test_time_compute.py` — computes, exactly from the binomial distribution, the accuracy of self-consistency (majority vote over N samples) as a function of the per-sample accuracy p. No randomness, so it reproduces identically. Standard library only (`math`).
+`panels.py` is the picture generator of Chapter 18, used by `small_and_large.py`.
 
 ## Run
 
 ```bash
-python3 test_time_compute.py
+pip install numpy torch
+python test_time_compute.py
+python voting_reality.py
+python small_and_large.py
+python surrogate.py
 ```
 
-`ttc_results.json` holds the book's run. The result is the Condorcet jury theorem applied to self-consistency: if each attempt is better than chance (p above 0.5), more samples drive accuracy towards 1 with diminishing returns; if each attempt is worse than chance (p below 0.5), more samples drive it towards 0; at exactly chance it never moves.
-
-The lesson for reasoning models: test-time compute is a **multiplier** on per-attempt accuracy, not a substitute for it. Measure the per-sample accuracy first; if it is below chance, no amount of extra compute will save you.
+The `.json` files hold the results printed in the book. The two training programs reproduce closely but not to the last digit, We reran everything in a fresh copy of the repository: every number came out identical, and only the millisecond timings differ from machine to machine.

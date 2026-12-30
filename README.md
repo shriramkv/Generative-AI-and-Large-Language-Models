@@ -165,11 +165,11 @@ This is created jointly by Shriram K Vasudevan, Subashri Vasudevan, Arun GK and 
 | chapter-17 | crop_yield.py | 17.5, Figure 17.4 | numpy, scikit-learn |
 | chapter-17 | quiz_items.py | 17.8, Figure 17.5 | numpy |
 | chapter-17 | pilot_design.py | 17.7, 17.9, Figure 17.6 | numpy |
-| chapter-18 | capstone_a/ (hybrid_rag_experiment.py, assistant.py, evaluate.py) | 18.1, Table 18.2, Figures 18.1 and 18.2 | wordllama, rank_bm25, numpy |
-| chapter-18 | capstone_b/ (claims.py, automation.py) | 18.2, Table 18.3 | none |
-| chapter-18 | capstone_c/ (panels.py, see.py, support.py) | 18.3, Figures 18.4 and 18.5 | torch, pillow, cryptography |
-| chapter-18 | test_capstones.py, break_it.py, MODEL_CARD.md, HANDOVER.md | 18.4, Lab 18.1 | the packages of all three capstones |
-| chapter-19 | test_time_compute.py | 19.2, Figure 19.1, self-consistency / test-time compute | none |
+| chapter-18 | hybrid_rag_experiment.py | 18.1, Figure 18.1, dense vs lexical vs hybrid retrieval | wordllama, rank_bm25, numpy |
+| chapter-19 | test_time_compute.py | 19.2, Figure 19.2 | none |
+| chapter-19 | voting_reality.py | 19.2, Figure 19.3, Table 19.2 | numpy |
+| chapter-19 | small_and_large.py, panels.py | 19.1, Figure 19.1 | torch, numpy, pillow |
+| chapter-19 | surrogate.py | 19.4, Table 19.3, Figures 19.4 and 19.5 | torch, numpy |
 
 Run each script from inside its own folder, for example:
 
