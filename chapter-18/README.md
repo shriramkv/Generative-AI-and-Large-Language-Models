@@ -1,17 +1,30 @@
 # Chapter 18: Capstone Projects
 
-The measured core of Capstone 1: does advanced retrieval actually beat a dense baseline?
+Three complete projects that run on an ordinary laptop, without an API key. All documents, claims, people and photographs are invented.
 
-## Files
+| Folder | Project | Main programs |
+|---|---|---|
+| `capstone_a` | Enterprise knowledge assistant: searches, cites, respects access rights, admits what it does not know | `hybrid_rag_experiment.py`, `assistant.py`, `evaluate.py` |
+| `capstone_b` | Expense claims: four agents, checks in code, a person for doubtful cases | `claims.py`, `automation.py` |
+| `capstone_c` | Reads an error code from a photograph and answers with a signed record | `panels.py`, `see.py` (training), `support.py` |
 
-- `hybrid_rag_experiment.py` — builds a 24-chunk enterprise-policy corpus, indexes it with WordLlama (dense) and BM25 (lexical), fuses them with Reciprocal Rank Fusion, and scores all three on 34 labelled questions split into paraphrase and exact-term types. Reports hit-rate by rank and by query type. Needs `wordllama`, `rank_bm25` and `numpy`.
+`test_capstones.py` holds 18 tests, and `break_it.py` breaks the code in 14 ways to test the tests. `MODEL_CARD.md` and `HANDOVER.md` are examples to copy.
 
 ## Run
 
 ```bash
-python3 hybrid_rag_experiment.py
+pip install numpy torch pillow wordllama "tokenizers<1.0" rank_bm25 cryptography
+python test_capstones.py
+cd capstone_a && python evaluate.py && python assistant.py && cd ..
+cd capstone_b && python automation.py && cd ..
+cd capstone_c && python support.py && cd ..
+python break_it.py
 ```
 
-`hybrid_results.json` holds the book's run. The honest finding: **no retriever wins everywhere**. Dense leads on paraphrased questions (meaning matters more than words); lexical and hybrid lead on exact-term questions, including a form-code query where the four near-identical form descriptions are semantically almost the same and only the code separates them. Hybrid is never the worst of the three.
+Everything together takes about five minutes. The trained network of Capstone C is included (`eye.pt`). `python see.py` trains it again in about four minutes. The `.json` files hold the results printed in the book.
 
-The deliverable of a real capstone is this harness, not a fixed choice of retriever: measure on your own query mix and choose from the numbers.
+## Good to know
+
+- Capstone B uses simple stand-ins for a language model: a reader that misreads 3 of 100 claims, and a decider that believes what a claim says about itself.
+- The test of Capstone A is small (34 questions). It cannot separate the three ways of searching, and the chapter explains why.
+- Do not use these programs for real payments or real customers without your own tests.

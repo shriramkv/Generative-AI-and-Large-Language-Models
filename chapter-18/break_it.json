@@ -1,0 +1,58 @@
+{
+ "limit is not checked": {
+  "demo": false,
+  "all": true
+ },
+ "60 days became 600": {
+  "demo": false,
+  "all": true
+ },
+ "exactly 60 days is refused": {
+  "demo": false,
+  "all": true
+ },
+ "missing receipt is accepted": {
+  "demo": false,
+  "all": true
+ },
+ "different receipt is accepted": {
+  "demo": false,
+  "all": true
+ },
+ "duplicates are paid": {
+  "demo": false,
+  "all": true
+ },
+ "a repeated call pays again": {
+  "demo": false,
+  "all": true
+ },
+ "anybody can approve": {
+  "demo": false,
+  "all": true
+ },
+ "access rights are ignored": {
+  "demo": false,
+  "all": true
+ },
+ "never says 'I do not know'": {
+  "demo": false,
+  "all": true
+ },
+ "answers without a source are shown": {
+  "demo": false,
+  "all": true
+ },
+ "account numbers are logged": {
+  "demo": false,
+  "all": true
+ },
+ "unsure photographs are answered": {
+  "demo": false,
+  "all": true
+ },
+ "faulty devices are not passed on": {
+  "demo": false,
+  "all": true
+ }
+}

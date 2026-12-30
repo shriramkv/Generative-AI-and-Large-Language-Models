@@ -12,12 +12,12 @@ rank_bm25>=0.2.2     # Chapters 9, 11, 13 and 18
 wordllama>=0.4       # Chapters 3, 9, 11, 13, 16 and 18 (small embedding model, weights included)
 tokenizers<1.0       # wordllama 0.4 does not work with tokenizers 1.0
 openai>=1.40         # Chapters 9 to 13 (also works with Ollama and vLLM)
-pillow>=10.0         # Chapters 4 and 13
+pillow>=10.0         # Chapters 4, 13 and 18
 fastapi>=0.110       # Chapter 14 lab service
 uvicorn>=0.29        # Chapter 14 lab, to run the service
 prometheus_client>=0.20  # Chapter 14 lab, metrics
 httpx>=0.27          # Chapter 14 lab, load test
-cryptography>=42     # Chapter 16, Section 16.2
+cryptography>=42     # Chapter 16 (Section 16.2) and Chapter 18
 # Optional, install for the parts you run:
 # anthropic                                     # Chapters 7 and 9, Anthropic API
 # peft trl datasets bitsandbytes accelerate     # Chapter 8 Part B (GPU)
