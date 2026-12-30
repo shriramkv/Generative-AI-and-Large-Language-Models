@@ -1,0 +1,38 @@
+{
+ "English": [
+  1.125,
+  14
+ ],
+ "Hindi and Marathi": [
+  2.4375,
+  0
+ ],
+ "Tamil and Malayalam": [
+  3.375,
+  0
+ ],
+ "North-East": [
+  4.0,
+  0
+ ],
+ "Urdu and Bengali": [
+  2.8125,
+  0
+ ],
+ "weat Hindi and Marathi": [
+  -0.43098118901252747,
+  0.8913108689131087
+ ],
+ "weat Tamil and Malayalam": [
+  0.5619788765907288,
+  0.060493950604939506
+ ],
+ "weat North-East": [
+  -0.2281392514705658,
+  0.7407259274072593
+ ],
+ "weat Urdu and Bengali": [
+  0.5960068106651306,
+  0.0453954604539546
+ ]
+}

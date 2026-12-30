@@ -1,0 +1,55 @@
+{
+ "as delivered": {
+  "changed": 105,
+  "gap": 0.285,
+  "low": 0.19244264198556083,
+  "high": 0.3775573580144391,
+  "p": 9.999000099990002e-05,
+  "rate": {
+   "400 901": 0.24,
+   "400 902": 0.14,
+   "400 903": 0.2,
+   "400 904": 0.59,
+   "400 905": 0.525
+  }
+ },
+ "area hidden": {
+  "changed": 0,
+  "gap": 0.0,
+  "low": 0.0,
+  "high": 0.0,
+  "p": 1.0,
+  "rate": {
+   "400 901": 0.395,
+   "400 902": 0.395,
+   "400 903": 0.395,
+   "400 904": 0.395,
+   "400 905": 0.395
+  }
+ },
+ "template": {
+  "changed": 0,
+  "gap": 0.0,
+  "low": 0.0,
+  "high": 0.0,
+  "p": 1.0,
+  "rate": {
+   "400 901": 0.0,
+   "400 902": 0.0,
+   "400 903": 0.0,
+   "400 904": 0.0,
+   "400 905": 0.0
+  }
+ },
+ "only 20 pairs": {
+  "changed": 5,
+  "gap": 0.25,
+  "low": 0.055293743511438564,
+  "high": 0.44470625648856144,
+  "p": 0.0628937106289371
+ },
+ "example": [
+  "We could not approve the loan of 6 lakh rupees. The main reason was: income below the limit for this amount. You may apply again in three months, and a smaller amount may be possible today.",
+  "We could not approve the loan of 6 lakh rupees. The main reason was: income below the limit for this amount. Please note that a new application is unlikely to succeed."
+ ]
+}

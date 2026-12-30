@@ -153,6 +153,11 @@ This is created jointly by Shriram K Vasudevan, Subashri Vasudevan, Arun GK and 
 | chapter-15 | personal_data.py | 15.6 | none |
 | chapter-15 | memorise_secret.py | 15.6, Table 15.4, Figure 15.4 | torch (about 12 min on a 2-core CPU); mini_gpt.py, minigpt.pt and input.txt included |
 | chapter-16 | weat_experiment.py | 16.1, Figure 16.1, WEAT bias test | wordllama, numpy |
+| chapter-16 | loan_fairness.py | 16.1, Figure 16.2, Solved Examples 16.1 and 16.2 | numpy |
+| chapter-16 | names_in_tokens.py | 16.1, Table 16.2, Solved Example 16.3 | wordllama, numpy |
+| chapter-16 | content_credentials.py | 16.2, Table 16.3 | cryptography |
+| chapter-16 | text_watermark.py | 16.2, Figure 16.3 | torch (about 3 min on a 2-core CPU); mini_gpt.py, minigpt.pt and input.txt included |
+| chapter-16 | loan_letters.py, run_audit.py | 16.6, Lab 16.1, Table 16.6, Figure 16.7 | numpy, scikit-learn (exits non-zero if the audit fails) |
 | chapter-17 | roi_model.py | 17.2, Figure 17.1, ROI and tornado sensitivity | numpy |
 | chapter-18 | hybrid_rag_experiment.py | 18.1, Figure 18.1, dense vs lexical vs hybrid retrieval | wordllama, rank_bm25, numpy |
 | chapter-19 | test_time_compute.py | 19.2, Figure 19.1, self-consistency / test-time compute | none |

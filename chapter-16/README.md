@@ -1,17 +1,27 @@
 # Chapter 16: Ethics, Governance and Regulation
 
-One experiment: measuring bias in embeddings with the Word Embedding Association Test (WEAT).
+All applicants, postal areas and letters in this folder are invented. Everything runs offline.
 
 ## Files
 
-- `weat_experiment.py` — runs WEAT on the WordLlama embeddings used in Chapter 9, with a permutation test for significance. It reports an effect size and a p-value for each association. Needs `wordllama` and `numpy`.
+| File | What it does | Time |
+|---|---|---|
+| `weat_experiment.py` | Tests associations in word embeddings (WEAT) with a permutation test | seconds |
+| `loan_fairness.py` | Compares three definitions of fairness, then shows why hiding the group does not remove a bias | seconds |
+| `names_in_tokens.py` | Counts the tokens of Indian and English names; four significance tests | seconds |
+| `content_credentials.py` | A signed record for a picture, and six ways to break it or lie with it | instant |
+| `text_watermark.py` | Marks generated text with a secret key, detects it, then damages it | about 3 minutes |
+| `loan_letters.py`, `run_audit.py` | Lab 16.1: change only the area and compare the letters | seconds |
+
+`mini_gpt.py`, `minigpt.pt` and `input.txt` are the small model of Chapter 5, used by `text_watermark.py`.
 
 ## Run
 
 ```bash
-python3 weat_experiment.py
+pip install numpy scikit-learn wordllama "tokenizers<1.0" torch cryptography
+python run_audit.py
 ```
 
-`weat_results.json` holds the book's run. The flower-versus-insect sanity check comes out large and significant (d around 1.39), which shows the method works; the social-association tests are weaker on this small model. The point is the **method**: choose the groups and attributes that matter for your application, run it on whichever embedding model you deploy, and track it as you change models.
+`run_audit.py` ends with exit code 1 if the released build treats areas differently, so it can serve as a release gate. The `.json` files hold the results printed in the book.
 
-This experiment teaches a measurement technique. A single run on one small model is not a verdict about people; it is a tool for watching your own system.
+These programs teach methods of measurement. Their results describe small models and invented data, not real people or real banks.
