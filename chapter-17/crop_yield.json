@@ -1,0 +1,18 @@
+{
+ "fields mixed at random": {
+  "r2": 0.6951989796871664,
+  "error": 0.3073485353805768
+ },
+ "villages never seen": {
+  "r2": -0.1294715375287172,
+  "error": 0.5932059601933686
+ },
+ "seasons never seen": {
+  "r2": 0.46908649957210047,
+  "error": 0.41202593928317477
+ },
+ "simple rule: the village's average of other seasons": {
+  "r2": 0.3745602162326438,
+  "error": 0.44651042394255347
+ }
+}

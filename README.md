@@ -158,7 +158,13 @@ This is created jointly by Shriram K Vasudevan, Subashri Vasudevan, Arun GK and 
 | chapter-16 | content_credentials.py | 16.2, Table 16.3 | cryptography |
 | chapter-16 | text_watermark.py | 16.2, Figure 16.3 | torch (about 3 min on a 2-core CPU); mini_gpt.py, minigpt.pt and input.txt included |
 | chapter-16 | loan_letters.py, run_audit.py | 16.6, Lab 16.1, Table 16.6, Figure 16.7 | numpy, scikit-learn (exits non-zero if the audit fails) |
-| chapter-17 | roi_model.py | 17.2, Figure 17.1, ROI and tornado sensitivity | numpy |
+| chapter-17 | roi_model.py | 17.2, Table 17.1, Figure 17.1, Lab 17.1 | numpy |
+| chapter-17 | roi_uncertainty.py | 17.2, Figure 17.2, Solved Example 17.2, Lab 17.1 | numpy |
+| chapter-17 | fraud_threshold.py | 17.3, Table 17.2, Figure 17.3 | numpy, scikit-learn |
+| chapter-17 | note_check.py | 17.4, Table 17.3 | none |
+| chapter-17 | crop_yield.py | 17.5, Figure 17.4 | numpy, scikit-learn |
+| chapter-17 | quiz_items.py | 17.8, Figure 17.5 | numpy |
+| chapter-17 | pilot_design.py | 17.7, 17.9, Figure 17.6 | numpy |
 | chapter-18 | hybrid_rag_experiment.py | 18.1, Figure 18.1, dense vs lexical vs hybrid retrieval | wordllama, rank_bm25, numpy |
 | chapter-19 | test_time_compute.py | 19.2, Figure 19.1, self-consistency / test-time compute | none |
 

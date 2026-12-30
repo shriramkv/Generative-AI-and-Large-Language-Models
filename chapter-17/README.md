@@ -1,17 +1,25 @@
-# Chapter 17: GenAI in the Enterprise
+# Chapter 17: GenAI in the Enterprise and Society: Case Studies
 
-One experiment: a transparent business-case model with a sensitivity analysis.
+All companies, payments, patients, fields and students in this folder are invented. Everything runs offline. Nothing here is financial or medical advice.
 
 ## Files
 
-- `roi_model.py` — models the economics of automating part of a support workload: baseline cost, new cost, annual saving, payback, and a tornado sensitivity analysis that swings each assumption and ranks its effect. Standard library plus NumPy.
+| File | What it does | Time |
+|---|---|---|
+| `roi_model.py` | A transparent business case with a sensitivity analysis | instant |
+| `roi_uncertainty.py` | The same case with ranges, a slow start, and the value of a pilot | seconds |
+| `fraud_threshold.py` | Where should a bank set the alarm for suspicious payments? | under a minute |
+| `note_check.py` | Compares a drafted medical summary with its source, by rules | seconds |
+| `crop_yield.py` | One yield model, three tests, three very different results | about a minute |
+| `quiz_items.py` | Finds faulty test questions from the answers of the class | seconds |
+| `pilot_design.py` | Why volunteers and "the best of fifty" exaggerate success | seconds |
 
 ## Run
 
 ```bash
-python3 roi_model.py
+pip install numpy scikit-learn
+python roi_model.py
+python roi_uncertainty.py
 ```
 
-`roi_results.json` holds the book's run: a 3.74 crore annual saving and a 4.8-month payback in the base case. The tornado makes the real point: the business case is decided by the deflection rate, the ticket volume and the cost of the human work, while the per-ticket model cost that teams obsess over barely moves the result.
-
-Change the assumptions in the `Case` dataclass to model your own use case, and read the tornado before deciding which lever to pull.
+The `.json` files hold the results printed in the book. To test your own project, change the numbers in the `Case` class of `roi_model.py` and the table `RANGES` at the top of `roi_uncertainty.py`.

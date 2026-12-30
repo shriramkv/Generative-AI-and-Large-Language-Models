@@ -1,0 +1,12 @@
+{
+ "dose changed": 1.0,
+ "medicine exchanged": 1.0,
+ "medicine left out": 1.0,
+ "allergy left out": 1.0,
+ "left and right exchanged": 1.0,
+ "'no' lost": 1.0,
+ "invented diagnosis": 0.0,
+ "invented reassurance": 0.0,
+ "correct, same wording": 0.0,
+ "correct, other wording": 0.498
+}
